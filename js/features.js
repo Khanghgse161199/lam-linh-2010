@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { tag: 'THROWBACK DATE', emoji: '🥩', title: 'Quay lại ăn Steak buổi hẹn đầu', desc: 'Lần này anh thuộc đường tới nhà đón em lắm rồi, không chạy qua chạy lại 3 lần nữa đâu nhé!' },
       { tag: 'MOVIE NIGHT', emoji: '🎬', title: 'Đi xem phim + nắm tay suốt bộ phim', desc: 'Ôn lại kỷ niệm cái nắm tay đầu tiên, kèm bắp phô mai và nước size lớn.' },
       { tag: 'SPORTY DATE', emoji: '🏸', title: 'Làm kèo cầu lông rồi đi ăn no nê', desc: 'Vận động cho vui xong thưởng ngay một bữa lẩu hoặc đồ nướng anh bao.' },
-      { tag: 'PHOTO DATE', emoji: '📸', title: 'Chụp bộ Photobooth 4 tấm mới toanh', desc: 'Tạo 4 dáng thật vui (cấm ngại đỏ mặt không dám nhìn nhé!).' },
+      { tag: 'PHOTO DATE', emoji: '📸', title: 'Chụp bộ Photobooth 4 tấm mới toanh', desc: 'Tạo 4 dáng thật vui rồi đem về lưu kỷ niệm nhé.' },
       { tag: 'WINTER CHILL', emoji: '🧋', title: 'Trà sữa / Matcha nóng + dạo phố tối', desc: 'Tan làm đi chậm lại một chút, nghe nhạc và kể nhau nghe chuyện cả ngày.' },
       { tag: 'FOOD DATE', emoji: '🍲', title: 'Đi ăn lẩu / đồ nướng anh bao trọn gói', desc: 'Lam Linh chỉ việc chọn quán mình thích, lịch còn lại để anh lo.' },
       { tag: 'SPECIAL PASS', emoji: '✨', title: '1 điều ước bất kỳ của Lam Linh', desc: 'Chụp màn hình tấm thẻ này lại để dùng vào bất kỳ cuối tuần nào.' }
@@ -416,7 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { cat: 'date', label: 'ĐI CHƠI', title: 'Xem phim suất tối + nắm tay từ đầu tới cuối', note: 'Thêm combo bắp phô mai + nước ngọt size lớn.' },
       { cat: 'date', label: 'ĐI CHƠI', title: 'Đi chụp Photobooth 4 tấm Hàn Quốc', note: 'Bắt buộc phải có ít nhất 1 tấm làm mặt hài!' },
       { cat: 'chill', label: 'CHILL NHẸ', title: 'Quán cafe nhạc Acoustic / Lo-fi', note: 'Ngồi cạnh nhau kể chuyện cả tuần qua.' },
-      { cat: 'chill', label: 'CHILL NHẸ', title: 'Tự nấu một bữa ăn đơn giản cùng nhau', note: 'Nấu gì cũng được, miễn hai đứa cùng bày bừa.' },
+      { cat: 'chill', label: 'CHILL NHẸ', title: 'Tự nấu một bữa ăn đơn giản cùng nhau', note: 'Nấu món gì đơn giản thôi, miễn hai đứa cùng làm là vui rồi.' },
       { cat: 'chill', label: 'CHILL NHẸ', title: 'Dạo phố đêm & ghé cửa hàng tiện lợi', note: 'Đơn giản nhưng lúc nào đi cùng Lam Linh cũng vui.' }
     ];
 
@@ -502,37 +502,37 @@ document.addEventListener('DOMContentLoaded', () => {
         x: 0.50, y: 0.34, label: 'Tối 09/10',
         constellation: '✦ CHÒM SAO THIÊN NGA (CYGNUS)',
         title: 'Tối 09/10 & Bữa liên hoan cầu lông',
-        body: 'Phải có chút men tối 09/10 anh mới dám nhắn tin làm quen, xong lúc gặp lại thì ngại muốn xỉu. Hôm liên hoan cầu lông chỉ dám nhìn lén từ xa — giờ thì thật sự tự hào khi Lam Linh là bạn gái của anh kkkk.'
+        body: 'Tối 09/10 có chút men nên anh mới dám nhắn tin làm quen, xong lúc gặp lại thì cực kỳ ngại ngùng. Hôm liên hoan cầu lông anh chỉ thầm nhìn em xinh xắn từ xa — còn bây giờ thì thật sự tự hào khi Lam Linh là bạn gái của anh kkkk.'
       },
       {
         x: 0.30, y: 0.44, label: 'Bức thư tay',
         constellation: '✦ SAO CHỨC NỮ (VEGA • LYRA)',
         title: 'Bức thư tay đầu tiên anh từng nhận',
-        body: 'Tối hẹn đầu tiên cứ tưởng mình chuẩn bị kỹ lắm rồi, bất ngờ nhất là được em tặng món quà kèm bức thư tay. Đó là lần đầu tiên anh nhận được thư tay từ ai đó — đọc đi đọc lại mấy lần vẫn thấy vui.'
+        body: 'Chiều hôm đó anh chuẩn bị kỹ lắm mà vẫn không ngờ lại được em tặng quà kèm bức thư tay. Đó là lần đầu tiên anh nhận được thư tay từ một người — anh giữ kỹ lắm, mỗi lần nhớ lại vẫn thấy vui.'
       },
       {
         x: 0.69, y: 0.39, label: 'Quán Steak',
         constellation: '✦ CHÒM SAO THIÊN HẬU (CASSIOPEIA)',
         title: 'Chạy qua lại 3 lần đón em & Cô gái đỏ mặt',
-        body: 'Chiều xin off làm ở nhà chuẩn bị kỹ càng lắm, tối chạy kiếm nhà đón em mà hồi hộp đi qua đi lại tận 3 lần mới thấy. Vào quán steak món ra rõ lâu, hai đứa cứ nói chuyện mãi — chỉ nhớ lúc đó em ngại đỏ mặt, không dám nhìn thẳng vào anh.'
+        body: 'Chiều xin nghỉ ở nhà chuẩn bị kỹ từng thứ nhỏ nhất, tối chạy kiếm nhà đón em mà hồi hộp cứ đi qua đi lại tận 3 lần mới thấy. Vào quán steak món ra rất lâu, hai đứa cứ nói chuyện mãi — chỉ nhớ lúc đó em ngại đỏ mặt, không dám nhìn thẳng vào anh.'
       },
       {
         x: 0.62, y: 0.64, label: 'Rạp phim',
         constellation: '✦ TỨ GIÁC PHI MÃ (PEGASUS)',
         title: 'Cái nắm tay đầu tiên',
-        body: 'Ngay hôm sau buổi hẹn ăn steak, hai đứa lại rủ nhau đi xem phim — và tối hôm ấy đánh dấu cái nắm tay đầu tiên của tụi mình.'
+        body: 'Ngay hôm sau buổi hẹn ăn steak, hai đứa lại rủ nhau đi xem phim — và tối hôm đó đánh dấu cái nắm tay đầu tiên của tụi mình.'
       },
       {
         x: 0.34, y: 0.68, label: 'Đêm 20/10',
         constellation: '✦ CHÒM SAO THIÊN ƯNG (AQUILA)',
         title: 'Chính thức quen nhau & Nụ hôn đầu tiên',
-        body: 'Ngày 20/10/2026 — tối hôm tụi mình chính thức tỏ tình và trao nhau nụ hôn đầu tiên. Từ lúc đó không còn ngại ngùng đoán ý nhau nữa, chính thức là của nhau.'
+        body: 'Ngày 20/10/2026 — hôm hai đứa chính thức nói ra tình cảm của mình và trao nhau nụ hôn đầu tiên, đánh dấu chặng đường chính thức bên nhau.'
       },
       {
         x: 0.50, y: 0.80, label: 'Đi lâu dài',
         constellation: '✦ ĐẠI TINH VÂN LẠP HỘ (ORION RISING)',
         title: 'Cùng đi làm, đi chơi & Hiểu nhau hơn',
-        body: 'Cùng đi làm, đi ăn, đi chơi gần như mỗi tuần. Thỉnh thoảng cũng có lúc buồn vì mấy chuyện nhỏ, nhưng hai đứa vẫn chịu ngồi lại nghe nhau nói để hiểu nhau hơn — mong cứ giữ được sự thoải mái này thật lâu.'
+        body: 'Cùng đi làm, đi ăn rồi đi chơi với nhau suốt thời gian qua. Đôi lúc có vài chuyện nhỏ làm hai đứa hơi buồn, nhưng cả hai vẫn luôn ở cạnh và cố gắng hiểu nhau hơn — mong hai đứa mình giữ mãi sự ấm áp này và đi cùng nhau thật lâu.'
       }
     ];
 
@@ -862,31 +862,31 @@ document.addEventListener('DOMContentLoaded', () => {
       christmas: {
         tag: '25.12.2026 • GIÁNG SINH ĐẦU TIÊN',
         title: 'Giáng sinh vui vẻ nhé, Lam Linh ❄️',
-        body: 'Noel đầu tiên tụi mình quen nhau. Chúc Lam Linh mùa Giáng sinh này ăn ngon, ngủ ngon, chơi vui — tối nay đi chơi nhớ mặc áo ấm nhé!',
+        body: 'Giáng sinh đầu tiên của hai đứa kể từ cột mốc 20/10.\n\nChúc Lam Linh mùa Noel này thật nhiều niềm vui, ăn thật ngon, lúc nào cũng rạng rỡ — và tối nay đi chơi nhớ mặc áo đủ ấm nhé!',
         btn: 'Thả tuyết chúc Noel ❄️'
       },
       tired: {
         tag: 'RECHARGE MODE',
         title: 'Hôm nay đi làm hơi mệt đúng không?',
-        body: 'Hôm nay ở công ty mệt rồi đúng không? Đừng ráng quá, xong việc nhắn anh một câu, tụi mình đi làm ly nước hoặc đi ăn món em thích cho xả hơi.',
+        body: 'Đừng ráng quá sức nhé — tan làm nhắn anh qua đón, hai đứa đi ăn món em thích hoặc làm ly nước mát cho nhẹ đầu.',
         btn: 'Nạp lại pin +100%'
       },
       argue: {
         tag: 'PEACE TREATY',
         title: 'Khi tụi mình hơi buồn một chút',
-        body: 'Lúc nào tụi mình có chuyện làm nhau hơi buồn thì cũng đừng im lặng lâu nhé.\n\nNgồi lại nói rõ với nhau một chút, anh sẵn sàng nghe hết — xong làm hòa đi ăn một bữa là ổn ngay.',
+        body: 'Lúc nào hai đứa có chuyện làm nhau hơi buồn thì đừng im lặng lâu nhé.\n\nTụi mình cứ ngồi lại nói rõ với nhau, anh luôn sẵn sàng lắng nghe để hiểu Lam Linh hơn — rồi làm hòa đi ăn một bữa ngon là vui lại ngay.',
         btn: 'Làm hòa & đi ăn ngon 🤝'
       },
       hungry: {
         tag: 'LATE NIGHT CRAVING',
         title: 'Bụng đang kêu đúng không?',
-        body: 'Khoa học chứng minh nửa đêm mà nhớ tới quán steak hay nồi lẩu nóng hổi thì rất khó ngủ.\n\nLên ngay tab “Xé túi mù” ở trên chọn sẵn một món cho ngày mai, rồi nhắn anh để mai tan làm tụi mình đi xử lý luôn nhé!',
+        body: 'Nửa đêm mà nhớ tới quán steak hay nồi lẩu nóng hổi thì đúng là khó ngủ thật.\n\nLên ngay tab “Xé túi mù” ở trên chọn sẵn một món cho ngày mai, rồi nhắn anh để mai tan làm tụi mình đi ăn luôn nhé!',
         btn: 'Chốt kèo đi ăn ngay 🍜'
       },
       smile: {
         tag: 'GOOD VIBES • CHỈ HAI ĐỨA HIỂU',
-        title: 'Đọc xong cấm cười anh nhé',
-        body: 'Nhắc nhẹ cho đỡ quên: Có một người hồi hộp đi ăn buổi đầu đến mức xin nghỉ làm cả buổi chiều ở nhà chuẩn bị, tối chạy kiếm nhà đón em còn đi qua đi lại tận 3 lần mới thấy.\n\nNhưng bù lại anh cũng nhớ rõ có một người ngồi quán steak ngại đỏ cả mặt, không dám nhìn thẳng vào anh đâu nhé! 😉',
+        title: 'Chuyện nhỏ chỉ hai đứa hiểu',
+        body: 'Nhắc nhẹ kẻo quên: Có một người hồi hộp đi ăn buổi đầu đến mức xin nghỉ làm cả buổi chiều ở nhà chuẩn bị, tối chạy kiếm nhà đón em còn đi qua đi lại tận 3 lần mới thấy.\n\nNhưng anh cũng nhớ rất rõ có một người ngồi quán steak ngại đỏ cả mặt, không dám nhìn thẳng vào anh đâu nhé 😉',
         btn: 'Cười cái nào 🎉'
       }
     };
@@ -926,7 +926,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btnAction?.addEventListener('click', () => {
       fx().launchConfetti(window.innerWidth / 2, window.innerHeight / 2, 55);
-      fx().showToast('Đã nhận! Chúc Lam Linh lúc nào cũng vui nhé.');
+      fx().showToast('Chúc Lam Linh luôn vui và thật thoải mái nhé 💙');
       closeCapsule();
     });
 
