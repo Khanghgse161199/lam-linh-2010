@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#f3f7fc" />
+  <title>Lam Linh • 20.10 — Nơi Này Có Anh</title>
+  <meta name="description" content="Không gian nhỏ từ ngày 20/10 dành riêng cho Lam Linh." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=20261225sec" />
+</head>
+<body class="is-locked">
+  <!-- Ambient Blue & White Background Blobs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- Winter Snow & Confetti Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==========================================
+       1. SECURE EDITORIAL PASSCODE LOCKSCREEN
+       ========================================== -->
+  <div id="intro-overlay" class="intro-overlay">
+    <div class="lockscreen-card" id="lockscreen-card">
+      <div class="lock-top-strip">
+        <span class="lock-icon-pill" id="lock-icon-pill" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>PRIVATE</span>
+        </span>
+        <span class="lock-datetime" id="lock-datetime">25/12 • 16:00</span>
+      </div>
+
+      <div class="lock-hero-block">
+        <div class="lock-avatar-ring">
+          <img src="data/photo-1.jpg" alt="Lam Linh" class="lock-avatar" />
+        </div>
+        <h1 class="lock-title">Dành riêng cho <em>Lam Linh</em></h1>
+        <p class="lock-clue">Gợi ý: Ngày · Tháng · Năm sinh của Lam Linh (4 số)</p>
+      </div>
+
+      <!-- 4 Passcode Dots -->
+      <div class="passcode-dots" id="passcode-dots" aria-label="4 chữ số mật mã">
+        <span class="p-dot"></span>
+        <span class="p-dot"></span>
+        <span class="p-dot"></span>
+        <span class="p-dot"></span>
+      </div>
+
+      <!-- Reserved status line (prevents layout jump) -->
+      <p class="lock-status-msg" id="lock-status-msg" aria-live="polite"></p>
+
+      <!-- Authentic iOS-Style Minimalist Keypad (No Quick Bypass) -->
+      <div class="keypad-grid" id="keypad-grid">
+        <button class="key-btn" data-key="1"><b>1</b><i>&nbsp;</i></button>
+        <button class="key-btn" data-key="2"><b>2</b><i>ABC</i></button>
+        <button class="key-btn" data-key="3"><b>3</b><i>DEF</i></button>
+        <button class="key-btn" data-key="4"><b>4</b><i>GHI</i></button>
+        <button class="key-btn" data-key="5"><b>5</b><i>JKL</i></button>
+        <button class="key-btn" data-key="6"><b>6</b><i>MNO</i></button>
+        <button class="key-btn" data-key="7"><b>7</b><i>PQRS</i></button>
+        <button class="key-btn" data-key="8"><b>8</b><i>TUV</i></button>
+        <button class="key-btn" data-key="9"><b>9</b><i>WXYZ</i></button>
+        <div class="key-spacer" aria-hidden="true"></div>
+        <button class="key-btn" data-key="0"><b>0</b><i>+</i></button>
+        <button class="key-btn key-del" id="btn-key-del" aria-label="Xóa số vừa nhập">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       STICKY GLASS HEADER
+       ========================================== -->
+  <header class="site-header">
+    <div class="nav-bar">
+      <a href="#hero" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-serif">Lam Linh</span>
+        <span class="brand-date">20.10</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#hero" class="nav-link active">Giai điệu</a>
+        <a href="#anniversary" class="nav-link">Cột mốc</a>
+        <a href="#date-box" class="nav-link">Hẹn hò</a>
+        <a href="#starmap" class="nav-link">Bầu trời 20.10</a>
+        <a href="#moments" class="nav-link">Ảnh &amp; 4-Cut</a>
+        <a href="#capsules" class="nav-link">Mở khi...</a>
+        <a href="#note" class="nav-link">Lời nhắn</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-toggle-snow" class="btn-chip active" title="Bật / Tắt tuyết rơi mùa đông">
+          <span>❄️</span>
+          <span class="hide-xs">Tuyết</span>
+        </button>
+        <button id="btn-toggle-music-Quick" class="btn-chip" title="Bật / Tắt nhạc">
+          <span class="eq-bars" id="nav-music-bars">
+            <i></i><i></i><i></i>
+          </span>
+          <span id="nav-music-label">Nơi Này Có Anh</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTENT
+       ========================================== -->
+  <main>
+    <!-- 1. HERO & UPBEAT TIKTOK PIANO PLAYER -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-layout">
+        <!-- Left: Modern Natural Intro + Wrapped Trigger -->
+        <div class="hero-copy reveal-up">
+          <div class="status-pill" id="seasonal-status-pill">
+            <span class="status-dot"></span>
+            <span id="seasonal-status-text">20.10.2026 • OFFICIAL DAY ONE</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="hero-greeting-line">Chào mùa đông đầu tiên,</span>
+            <em>Lam Linh.</em>
+          </h1>
+
+          <p class="hero-lead">
+            Từ tin nhắn tối 09/10, buổi hẹn quán steak chạy qua chạy lại 3 lần kiếm nhà đón em, đến mốc 20/10 và mùa Noel đầu tiên — anh lưu lại mấy kỷ niệm nhỏ của hai đứa ở đây để lúc rảnh Lam Linh mở ra xem cho vui.
+          </p>
+
+          <!-- Couple Wrapped 2026 Launch Card -->
+          <button id="btn-open-wrapped" class="wrapped-launch-card">
+            <div class="wl-icon">26</div>
+            <div class="wl-body">
+              <strong>Mở “2026 Wrapped” của tụi mình</strong>
+              <span>5 slide tổng kết từ tối 09/10 đến hết năm • Có thể lưu ảnh</span>
+            </div>
+            <span class="wl-arrow">→</span>
+          </button>
+        </div>
+
+        <!-- Right: Cobalt & Midnight Upbeat Piano Player Card -->
+        <div class="tiktok-player-card reveal-up">
+          <div class="player-top">
+            <div class="cover-art-wrap">
+              <img id="img-slot-hero" src="data/photo-1.jpg" alt="Lam Linh" />
+              <div class="cover-monogram hidden" id="placeholder-hero">20•10</div>
+            </div>
+
+            <div class="track-details">
+              <span class="track-mode-tag" id="audio-source-badge">UPBEAT PIANO • TIKTOK VER</span>
+              <h2 class="track-name">Nơi Này Có Anh (Piano)</h2>
+              <p class="track-sub">Playlist dành riêng cho Lam Linh</p>
+            </div>
+          </div>
+
+          <!-- Synced Lyrics Stage -->
+          <div class="apple-lyrics-stage">
+            <p class="lyric-line dim" id="lyric-prev">♪ Giai điệu Piano mở đầu...</p>
+            <p class="lyric-line active" id="lyric-current">Cầm tay anh, dựa vai anh, kề bên anh nơi này có anh...</p>
+            <p class="lyric-line dim" id="lyric-next">Khép đôi mi thật lâu, nguyện mãi bên cạnh nhau...</p>
+          </div>
+
+          <!-- Audio Waveform Visualizer -->
+          <div class="waveform-wrap">
+            <canvas id="piano-visualizer-canvas" width="600" height="38"></canvas>
+          </div>
+
+          <!-- Scrubber -->
+          <div class="player-scrubber">
+            <div class="progress-track" id="song-progress-bg">
+              <div class="progress-fill" id="song-progress-fill"></div>
+            </div>
+            <div class="time-row">
+              <span id="time-current">0:00</span>
+              <span id="time-total">2:11</span>
+            </div>
+          </div>
+
+          <!-- Controls & 3 Track Modes -->
+          <div class="player-controls">
+            <div class="controls-left">
+              <button id="btn-play-pause" class="btn-play-main" aria-label="Phát hoặc Tạm dừng">
+                <span id="play-icon">▶</span>
+              </button>
+              <button id="btn-restart-song" class="btn-icon-subtle" title="Phát lại từ đầu">↺</button>
+            </div>
+
+            <div class="audio-mode-pills">
+              <button id="btn-track-upbeat" class="mode-pill active">Piano Vui Tươi</button>
+              <button id="btn-track-speedup" class="mode-pill">TikTok Speed-Up</button>
+              <button id="btn-track-gentle" class="mode-pill">Piano Dịu Dàng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OFFICIAL 20.10 COUNTER + UPCOMING MILESTONES -->
+    <section id="anniversary" class="anniversary-section">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <div class="eyebrow-tag">SINCE 20.10.2026</div>
+            <h2 class="section-title">Hành trình từ <em>20 tháng 10</em></h2>
+          </div>
+
+          <div class="date-badge-btn">
+            <span>Ngày chính thức: <strong id="start-date-label">20/10/2026</strong></span>
+          </div>
+        </div>
+
+        <!-- 4-Column Live Counter -->
+        <div class="counter-grid reveal-up">
+          <div class="counter-cell">
+            <span class="counter-val" id="count-days">66</span>
+            <span class="counter-lbl">Ngày bên nhau</span>
+          </div>
+          <div class="counter-cell">
+            <span class="counter-val" id="count-hours">00</span>
+            <span class="counter-lbl">Giờ</span>
+          </div>
+          <div class="counter-cell">
+            <span class="counter-val" id="count-minutes">00</span>
+            <span class="counter-lbl">Phút</span>
+          </div>
+          <div class="counter-cell">
+            <span class="counter-val" id="count-seconds">00</span>
+            <span class="counter-lbl">Giây</span>
+          </div>
+        </div>
+
+        <!-- Upcoming Milestones Strip (Dynamic Countdown!) -->
+        <div class="upcoming-strip reveal-up" id="upcoming-milestones-grid">
+          <!-- Dynamically populated by features.js -->
+        </div>
+
+        <!-- 5 Real Story Chapters -->
+        <div class="milestones-grid reveal-up">
+          <div class="milestone-card">
+            <span class="ms-index">01 / TỐI 09.10 • LÀM QUEN</span>
+            <h3 class="ms-title">Chút men can đảm &amp; Bữa liên hoan cầu lông</h3>
+            <p class="ms-desc">
+              Tối 09/10 phải có chút men anh mới dám nhắn tin làm quen, xong lúc gặp lại thì ngại muốn xỉu. Hôm liên hoan cầu lông anh chỉ dám nhìn lén em từ xa — giờ thì thật sự tự hào khi em là bạn gái của anh.
+            </p>
+          </div>
+
+          <div class="milestone-card">
+            <span class="ms-index">02 / BUỔI HẸN ĐẦU • QUÁN STEAK</span>
+            <h3 class="ms-title">Xin off chiều, chạy qua lại 3 lần đón em &amp; Bức thư tay</h3>
+            <p class="ms-desc">
+              Đợi cả tuần từ lúc em đồng ý đi ăn. Chiều hôm đó anh xin off làm ở nhà chuẩn bị từng chút một, tối chạy kiếm nhà đón em mà hồi hộp đi qua đi lại tận 3 lần mới thấy. Ai ngờ nhận được món quà kèm bức thư tay đầu tiên trong đời — còn ở quán steak món ra rõ lâu, hai đứa nói chuyện mãi mà em cứ ngại đỏ mặt không dám nhìn thẳng vào anh.
+            </p>
+          </div>
+
+          <div class="milestone-card">
+            <span class="ms-index">03 / RẠP PHIM HÔM SAU</span>
+            <h3 class="ms-title">Cái nắm tay đầu tiên</h3>
+            <p class="ms-desc">
+              Ngay hôm sau buổi hẹn ăn steak, hai đứa lại rủ nhau đi xem phim — và tối hôm đó đánh dấu cái nắm tay đầu tiên của tụi mình.
+            </p>
+          </div>
+
+          <div class="milestone-card featured">
+            <span class="ms-index">04 / CỘT MỐC 20.10.2026</span>
+            <h3 class="ms-title">Chính thức quen nhau &amp; Nụ hôn đầu tiên</h3>
+            <p class="ms-desc">
+              Ngày 20/10 — tối hôm tụi mình chính thức tỏ tình và trao nhau nụ hôn đầu tiên. Từ lúc đó không còn ngại ngùng đoán ý nhau nữa, chính thức là của nhau.
+            </p>
+          </div>
+
+          <div class="milestone-card span-full">
+            <span class="ms-index">05 / TỪ ĐÓ ĐẾN GIÁNG SINH ĐẦU TIÊN ❄️</span>
+            <h3 class="ms-title">Cùng đi làm, đi chơi &amp; cố gắng hiểu nhau hơn mỗi ngày</h3>
+            <p class="ms-desc">
+              Từ lúc quen nhau tới giờ, hai đứa đi làm chung, đi ăn rồi đi chơi cùng nhau rất nhiều. Thỉnh thoảng có vài chuyện làm cả hai hơi buồn, nhưng may là tụi mình vẫn luôn chọn ở cạnh và cố gắng hiểu nhau thêm một chút.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DATE PLAYGROUND: SCRATCH-OFF CARD & BLIND BOX -->
+    <section id="date-box" class="date-playground-section">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <div class="eyebrow-tag">DATE NIGHT PLAYGROUND</div>
+            <h2 class="section-title">Hôm nay <em>ăn gì, đi đâu?</em></h2>
+          </div>
+
+          <div class="seg-tabs" role="tablist">
+            <button class="seg-tab active" data-tab="scratch" role="tab" aria-selected="true">Thẻ cào hẹn hò</button>
+            <button class="seg-tab" data-tab="blindbox" role="tab" aria-selected="false">Xé túi mù ăn gì</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: TACTILE SCRATCH-OFF CARD -->
+        <div id="tab-panel-scratch" class="playground-panel reveal-up">
+          <div class="scratch-layout">
+            <div class="scratch-info">
+              <span class="mini-badge">SCRATCH CARD • DÙNG ĐƯỢC MỖI TUẦN</span>
+              <h3>Dùng ngón tay cào lớp phủ trên thẻ</h3>
+              <p>
+                Mỗi khi hai đứa bí ý tưởng đi chơi cuối tuần, Lam Linh cứ cào ngẫu nhiên một tấm thẻ. Cào trúng gì là anh chiều đúng lịch đó!
+              </p>
+              <div class="scratch-actions">
+                <button id="btn-new-scratch" class="btn-outline-blue">↻ Đổi tấm thẻ cào mới</button>
+                <span class="scratch-progress-label" id="scratch-progress-label">Đã cào: 0%</span>
+              </div>
+            </div>
+
+            <div class="scratch-card-wrap">
+              <div class="scratch-card-inner" id="scratch-card-inner">
+                <!-- Revealed content underneath -->
+                <div class="scratch-reveal-content">
+                  <span class="sr-tag" id="scratch-tag">LỊCH HẸN BẤT NGỜ</span>
+                  <div class="sr-emoji" id="scratch-emoji">🍲</div>
+                  <h4 class="sr-title" id="scratch-title">Đi ăn lẩu / đồ nướng anh bao trọn gói</h4>
+                  <p class="sr-desc" id="scratch-desc">Lam Linh chỉ việc chọn quán mình thích, việc còn lại để anh lo.</p>
+                </div>
+                <!-- Scratchable foil canvas overlay -->
+                <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: BLIND BOX / GACHA FOOD & DATE PICKER -->
+        <div id="tab-panel-blindbox" class="playground-panel hidden">
+          <div class="blindbox-card">
+            <div class="filter-pills" id="blindbox-filters">
+              <button class="f-pill active" data-cat="all">Tất cả</button>
+              <button class="f-pill" data-cat="food">Ăn uống</button>
+              <button class="f-pill" data-cat="date">Đi chơi</button>
+              <button class="f-pill" data-cat="chill">Chill nhẹ</button>
+            </div>
+
+            <div class="blindbox-stage">
+              <div class="blindbox-cube" id="blindbox-cube" role="button" tabindex="0" aria-label="Chạm để xé túi mù">
+                <div class="bb-ribbon"></div>
+                <span class="bb-label">BLIND BOX</span>
+                <strong class="bb-title">20•10</strong>
+                <span class="bb-tap">Chạm để xé!</span>
+              </div>
+
+              <div class="blindbox-result hidden" id="blindbox-result">
+                <span class="bbr-cat" id="bbr-cat">ĂN UỐNG</span>
+                <h4 class="bbr-title" id="bbr-title">Matcha Latte / Trà sữa + đi dạo phố</h4>
+                <p class="bbr-note" id="bbr-note">Chốt kèo này luôn hay xé thêm túi khác?</p>
+              </div>
+            </div>
+
+            <div class="blindbox-bottom">
+              <button id="btn-pop-blindbox" class="btn-accept-love">Xé túi mù ngay</button>
+              <form id="custom-idea-form" class="custom-idea-form">
+                <input type="text" id="custom-idea-input" placeholder="Thêm món Lam Linh thích (vd: Mì cay, Sushi...)" maxlength="60" />
+                <button type="submit" class="btn-add-idea">+ Thêm</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE STAR MAP OF THE NIGHT OF 20/10/2026 -->
+    <section id="starmap" class="starmap-section">
+      <div class="container">
+        <div class="starmap-card reveal-up">
+          <div class="starmap-visual">
+            <canvas id="starmap-canvas" width="520" height="520"></canvas>
+            <div class="starmap-coords">20.10.2026 • 20:00 ICT • VIETNAM SKY</div>
+          </div>
+
+          <div class="starmap-content">
+            <div class="eyebrow-tag starmap-eyebrow">NIGHT SKY ARCHIVE</div>
+            <h2 class="starmap-heading">Bầu trời đêm <em>20/10/2026</em></h2>
+            <p class="starmap-sub">
+              Mô phỏng các chòm sao mùa thu trên bầu trời đêm tụi mình chính thức bên nhau. Chạm vào từng ngôi sao sáng trên bản đồ để mở ghi chú ẩn.
+            </p>
+
+            <!-- Active Star Note Display -->
+            <div class="star-note-box" id="star-note-box">
+              <div class="sn-header">
+                <span class="sn-constellation" id="sn-constellation">✦ CHÒM SAO THIÊN NGA (CYGNUS)</span>
+                <span class="sn-index" id="sn-index">01 / 06</span>
+              </div>
+              <h4 class="sn-title" id="sn-title">Tối 09/10 &amp; Bữa liên hoan cầu lông</h4>
+              <p class="sn-body" id="sn-body">
+                Phải có chút men tối 09/10 anh mới dám nhắn tin làm quen, xong lúc gặp lại thì ngại muốn xỉu. Hôm liên hoan cầu lông chỉ dám nhìn lén từ xa — giờ thì thật sự tự hào khi Lam Linh là bạn gái của anh.
+              </p>
+            </div>
+
+            <div class="star-selector-pills" id="star-selector-pills">
+              <!-- Populated by features.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PHOTO BENTO GRID + KOREAN LIFE4CUTS PHOTOBOOTH -->
+    <section id="moments" class="moments-section">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <div class="eyebrow-tag">MOMENTS &amp; PHOTOBOOTH</div>
+            <h2 class="section-title">Khoảnh khắc của <em>Lam Linh</em></h2>
+          </div>
+        </div>
+
+        <!-- Original 3 Photo Frames -->
+        <div class="film-grid">
+          <div class="film-card reveal-up">
+            <div class="film-frame">
+              <img id="img-slot-gallery-1" src="data/photo-1.jpg" alt="Lam Linh 01" />
+            </div>
+            <div class="film-meta">
+              <span class="film-title">Ngày 20 tháng 10</span>
+              <span class="film-tag">01 / 03</span>
+            </div>
+          </div>
+
+          <div class="film-card reveal-up">
+            <div class="film-frame">
+              <img id="img-slot-gallery-2" src="data/photo-2.jpg" alt="Lam Linh 02" />
+            </div>
+            <div class="film-meta">
+              <span class="film-title">Lam Linh</span>
+              <span class="film-tag">02 / 03</span>
+            </div>
+          </div>
+
+          <div class="film-card reveal-up">
+            <div class="film-frame">
+              <img id="img-slot-gallery-3" src="data/photo-3.jpg" alt="Lam Linh 03" />
+            </div>
+            <div class="film-meta">
+              <span class="film-title">Kỷ niệm</span>
+              <span class="film-tag">03 / 03</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KOREAN LIFE4CUTS 4-CUT PHOTOBOOTH STUDIO -->
+        <div class="photobooth-card reveal-up">
+          <div class="pb-left">
+            <span class="mini-badge">LIFE4CUTS STUDIO • HÀN QUỐC</span>
+            <h3 class="pb-title">Tạo dải ảnh 4 tấm &amp; lưu về máy</h3>
+            <p class="pb-desc">
+              Chọn màu khung yêu thích hoặc đổi ảnh từ thư viện điện thoại của em, rồi bấm tải ngay tấm ảnh 4-cut siêu nét về làm hình nền!
+            </p>
+
+            <div class="pb-control-group">
+              <label class="pb-label">Màu khung ảnh</label>
+              <div class="pb-swatches" id="pb-theme-swatches">
+                <button class="pb-swatch active" data-theme="cobalt" title="Xanh Cobalt">
+                  <i style="background:#1d4e89"></i><span>Cobalt</span>
+                </button>
+                <button class="pb-swatch" data-theme="porcelain" title="Trắng Sứ">
+                  <i style="background:#ffffff; border:1px solid #cbd5e1"></i><span>Trắng Sứ</span>
+                </button>
+                <button class="pb-swatch" data-theme="midnight" title="Đen Nhám">
+                  <i style="background:#0f1724"></i><span>Đen Nhám</span>
+                </button>
+                <button class="pb-swatch" data-theme="winter" title="Xanh Tuyết">
+                  <i style="background:#dbeafe"></i><span>Xanh Tuyết</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pb-control-group">
+              <label class="pb-label">Chữ đóng dấu dưới khung</label>
+              <div class="pb-stamp-pills" id="pb-stamp-pills">
+                <button class="pb-stamp-btn active" data-stamp="LAM LINH • 20.10.2026">LAM LINH • 20.10</button>
+                <button class="pb-stamp-btn" data-stamp="FIRST CHRISTMAS • 25.12.2026">FIRST CHRISTMAS ❄️</button>
+                <button class="pb-stamp-btn" data-stamp="NƠI NÀY CÓ ANH • 2026">NƠI NÀY CÓ ANH</button>
+              </div>
+            </div>
+
+            <div class="pb-action-row">
+              <button id="btn-download-4cut" class="btn-accept-love">↓ Lưu ảnh 4 tấm về máy</button>
+              <label for="pb-custom-upload" class="btn-outline-blue pb-upload-lbl">📷 Chọn ảnh từ máy (tối đa 4)</label>
+              <input type="file" id="pb-custom-upload" accept="image/*" multiple class="hidden" />
+            </div>
+          </div>
+
+          <div class="pb-preview-stage">
+            <canvas id="photobooth-canvas" width="440" height="1180" class="pb-canvas-preview"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OPEN WHEN CAPSULES ("MỞ KHI...") -->
+    <section id="capsules" class="capsules-section">
+      <div class="container">
+        <div class="section-head reveal-up">
+          <div>
+            <div class="eyebrow-tag">OPEN WHEN CAPSULES</div>
+            <h2 class="section-title">Những viên nang <em>“Mở khi...”</em></h2>
+          </div>
+        </div>
+
+        <div class="capsules-grid reveal-up" id="capsules-grid">
+          <button class="capsule-card" data-capsule="christmas">
+            <span class="cap-tag">25.12 • ĐẶC BIỆT</span>
+            <h4>Mở vào Giáng sinh đầu tiên</h4>
+            <p>Lời chúc mùa đông dành riêng cho Lam Linh</p>
+            <span class="cap-open-hint">Chạm để mở →</span>
+          </button>
+
+          <button class="capsule-card" data-capsule="tired">
+            <span class="cap-tag">RECHARGE</span>
+            <h4>Mở khi Lam Linh thấy mệt</h4>
+            <p>Dành cho những ngày học/làm hơi quá tải</p>
+            <span class="cap-open-hint">Chạm để mở →</span>
+          </button>
+
+          <button class="capsule-card" data-capsule="argue">
+            <span class="cap-tag">PEACE TREATY</span>
+            <h4>Mở khi hai đứa giận nhau nhẹ</h4>
+            <p>Nút hạ nhiệt khẩn cấp, đảm bảo hiệu quả</p>
+            <span class="cap-open-hint">Chạm để mở →</span>
+          </button>
+
+          <button class="capsule-card" data-capsule="hungry">
+            <span class="cap-tag">LATE NIGHT</span>
+            <h4>Mở khi nửa đêm tự nhiên đói</h4>
+            <p>Cảnh báo không nên mở lúc đang giảm cân</p>
+            <span class="cap-open-hint">Chạm để mở →</span>
+          </button>
+
+          <button class="capsule-card" data-capsule="smile">
+            <span class="cap-tag">GOOD VIBES</span>
+            <h4>Mở khi chỉ muốn cười một chút</h4>
+            <p>Vài điều nhỏ xíu nhưng đủ làm ngày vui hơn</p>
+            <span class="cap-open-hint">Chạm để mở →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE FUN QUESTION (MOBILE-PROOF RUNAWAY BUTTON) -->
+    <section id="contract" class="fun-contract-section">
+      <div class="container">
+        <div class="contract-card reveal-up">
+          <span class="contract-badge">QUICK QUESTION • 20.10</span>
+          <h2 class="contract-title">
+            Chốt kèo sang năm 2027 tiếp tục đi ăn, đi chơi cùng nhau nhé Lam Linh?
+          </h2>
+          <p class="contract-desc">
+            Mấy nguyên tắc nhỏ của hai đứa:
+          </p>
+
+          <div class="contract-perks">
+            <span class="perk-pill">✓ Có gì không vui thì nói thẳng, không giận lâu</span>
+            <span class="perk-pill">✓ Tan làm đi ăn món ngon cùng nhau</span>
+            <span class="perk-pill">✓ Tranh luận thì phần thắng auto thuộc về Lam Linh</span>
+            <span class="perk-pill">✓ Cần gì cứ nhắn, anh có mặt ngay</span>
+          </div>
+
+          <div class="contract-actions" id="contract-actions-area">
+            <button id="btn-accept-love" class="btn-accept-love">
+              Đồng ý luôn
+            </button>
+            <button id="btn-runaway" class="btn-runaway">
+              Để suy nghĩ thêm...
+            </button>
+          </div>
+
+          <div id="contract-result" class="contract-result hidden">
+            Chốt kèo! Từ giờ cứ thế mà triển thôi nhé Lam Linh.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WARM, NATURAL NOTE TO LAM LINH -->
+    <section id="note" class="note-section">
+      <div class="container">
+        <div class="note-card reveal-up">
+          <div class="note-header">
+            <span class="note-label">NOTE FOR LAM LINH</span>
+            <span class="note-label">20.10 → 25.12.2026</span>
+          </div>
+
+          <h2 class="note-salutation">Gửi Lam Linh,</h2>
+
+          <div class="note-body">
+            <p>
+              Nghĩ lại mấy chuyện từ tháng 10 tới giờ vẫn thấy buồn cười — tối 09/10 có chút men mới dám nhắn tin, liên hoan cầu lông chỉ dám nhìn lén, rồi chiều xin off ở nhà chuẩn bị đi ăn steak, chạy kiếm nhà đón em đi qua đi lại tận 3 lần, xong nhận bức thư tay đầu tiên trong đời rồi ngồi nhìn em ngại đỏ mặt.
+            </p>
+            <p>
+              Rồi cái nắm tay đầu tiên ở rạp phim hôm sau, tới ngày 20/10 chính thức quen nhau, rồi những ngày đi làm, đi ăn, đi chơi cùng nhau từ đó đến nay. Thứ làm anh thấy vui nhất là từ ngày đầu tới giờ anh vẫn rất thương em, không đổi chút nào.
+            </p>
+            <p>
+              Tụi mình cũng có lúc buồn vài chuyện nhỏ, nhưng cứ từ từ nói chuyện và hiểu nhau hơn như bây giờ là được. Mong hai đứa mình đi cùng nhau thật lâu nhé, Lam Linh.
+            </p>
+          </div>
+
+          <div class="note-footer">
+            <button id="btn-heart-stamp" class="btn-heart-minimal">
+              <span>♥ Thả tim</span>
+              <span>•</span>
+              <span id="heart-burst-count">2010</span>
+            </button>
+
+            <div class="note-sign">
+              <span>Mùa đông, 2026</span>
+              <strong>Từ anh</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       MODAL 1: COUPLE WRAPPED 2026 STORY VIEWER
+       ========================================== -->
+  <div id="wrapped-modal" class="wrapped-modal hidden" role="dialog" aria-modal="true" aria-label="2026 Wrapped">
+    <div class="wrapped-phone-frame">
+      <!-- Progress Bars -->
+      <div class="wrapped-bars" id="wrapped-bars">
+        <div class="w-bar"><i></i></div>
+        <div class="w-bar"><i></i></div>
+        <div class="w-bar"><i></i></div>
+        <div class="w-bar"><i></i></div>
+        <div class="w-bar"><i></i></div>
+      </div>
+
+      <div class="wrapped-top-row">
+        <span class="w-brand">LAM LINH • 2026 WRAPPED</span>
+        <button id="btn-close-wrapped" class="w-close" aria-label="Đóng">✕</button>
+      </div>
+
+      <!-- Tap Zones for Prev / Next -->
+      <div class="wrapped-tap-prev" id="wrapped-tap-prev" aria-label="Slide trước"></div>
+      <div class="wrapped-tap-next" id="wrapped-tap-next" aria-label="Slide tiếp theo"></div>
+
+      <!-- Slides Container -->
+      <div class="wrapped-slides" id="wrapped-slides">
+        <!-- Slide 1 -->
+        <div class="w-slide active" data-slide="0">
+          <span class="ws-eyebrow">OUR 2026 RECAP</span>
+          <h2 class="ws-big">2026 có một bước ngoặt rất đáng nhớ.</h2>
+          <p class="ws-desc">Bắt đầu từ tin nhắn tối <strong>09/10</strong> đến ngày chính thức quen nhau <strong>20/10</strong> cùng Lam Linh.</p>
+          <div class="ws-stat-hero">
+            <span id="wrapped-days-num">66</span>
+            <small>ngày chính thức bên nhau tính đến hôm nay</small>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="w-slide" data-slide="1">
+          <span class="ws-eyebrow">INSIDE STATS • CHỈ HAI ĐỨA HIỂU</span>
+          <h2 class="ws-big">Những con số không trượt phát nào</h2>
+          <div class="ws-stat-list">
+            <div class="ws-stat-row">
+              <span>Chạy kiếm nhà đón em (đi qua đi lại)</span>
+              <strong>3 lần 😅</strong>
+            </div>
+            <div class="ws-stat-row">
+              <span>Chiều xin off làm chỉ để soạn đồ đi ăn steak</span>
+              <strong>1 buổi duy nhất</strong>
+            </div>
+            <div class="ws-stat-row">
+              <span>Bức thư tay đầu tiên trong đời anh nhận</span>
+              <strong>Từ Lam Linh ✉️</strong>
+            </div>
+            <div class="ws-stat-row">
+              <span>Mức độ ngại đỏ mặt ở quán steak</span>
+              <strong>100%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="w-slide" data-slide="2">
+          <span class="ws-eyebrow">TOP SOUNDTRACK</span>
+          <div class="ws-cover-box">
+            <img src="data/photo-1.jpg" alt="Soundtrack" />
+          </div>
+          <h2 class="ws-big">Nơi Này Có Anh</h2>
+          <p class="ws-desc">Bản Piano luôn vang lên mỗi khi mở góc nhỏ này — từ những ngày đi làm, đi ăn cùng nhau đến mùa đông đầu tiên của hai đứa.</p>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="w-slide" data-slide="3">
+          <span class="ws-eyebrow">MILESTONES 2026 → 2027</span>
+          <h2 class="ws-big">Những dấu mốc đầu tiên</h2>
+          <div class="ws-timeline">
+            <div class="ws-tl-item"><b>09.10.2026</b><span>Tin nhắn có chút men &amp; liên hoan cầu lông</span></div>
+            <div class="ws-tl-item"><b>BUỔI HẸN ĐẦU</b><span>Quán steak, bức thư tay &amp; cái nắm tay ở rạp phim</span></div>
+            <div class="ws-tl-item"><b>20.10.2026</b><span>Chính thức yêu nhau &amp; nụ hôn đầu tiên</span></div>
+            <div class="ws-tl-item"><b>25.12.2026</b><span>Giáng sinh đầu tiên cùng nhau ❄️</span></div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="w-slide" data-slide="4">
+          <span class="ws-eyebrow">READY FOR 2027</span>
+          <h2 class="ws-big">Thật sự tự hào vì có Lam Linh ở bên.</h2>
+          <p class="ws-desc">Sang 2027 mình vẫn tiếp tục đi làm, đi ăn, đi chơi và cố gắng hiểu nhau hơn như bây giờ nhé!</p>
+          <button id="btn-download-wrapped" class="ws-download-btn">↓ Lưu thẻ Wrapped 2026 về máy</button>
+        </div>
+      </div>
+
+      <div class="wrapped-nav-footer">
+        <button id="btn-w-prev" class="w-nav-btn">← Trước</button>
+        <span id="w-slide-counter">1 / 5</span>
+        <button id="btn-w-next" class="w-nav-btn">Tiếp →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: OPEN WHEN CAPSULE READER
+       ========================================== -->
+  <div id="capsule-modal" class="capsule-modal hidden" role="dialog" aria-modal="true">
+    <div class="capsule-modal-card">
+      <button id="btn-close-capsule" class="cm-close" aria-label="Đóng">✕</button>
+      <span class="cm-tag" id="cm-tag">OPEN WHEN</span>
+      <h3 class="cm-title" id="cm-title">Tiêu đề</h3>
+      <p class="cm-body" id="cm-body">Nội dung...</p>
+      <div class="cm-footer">
+        <button id="btn-capsule-action" class="btn-accept-love">Nhận một chút vui vẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="toast-notification hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Lam Linh • 20.10 — Nơi Này Có Anh</p>
+    </div>
+  </footer>
+
+  <script src="js/piano-engine.js?v=20261225sec"></script>
+  <script src="js/app.js?v=20261225sec"></script>
+  <script src="js/features.js?v=20261225sec"></script>
+</body>
+</html>
