@@ -508,7 +508,7 @@ document.addEventListener('DOMContentLoaded', () => {
         x: 0.30, y: 0.44, label: 'Bức thư tay',
         constellation: '✦ SAO CHỨC NỮ (VEGA • LYRA)',
         title: 'Bức thư tay đầu tiên anh từng nhận',
-        body: 'Tối hẹn đầu tiên cứ tưởng mình chuẩn bị kỹ lắm rồi, ai ngờ bị em tặng ngược lại món quà kèm bức thư tay. Đó là lần đầu tiên anh nhận được thư tay từ ai đó — đọc đi đọc lại mấy lần vẫn thấy vui.'
+        body: 'Tối hẹn đầu tiên cứ tưởng mình chuẩn bị kỹ lắm rồi, bất ngờ nhất là được em tặng món quà kèm bức thư tay. Đó là lần đầu tiên anh nhận được thư tay từ ai đó — đọc đi đọc lại mấy lần vẫn thấy vui.'
       },
       {
         x: 0.69, y: 0.39, label: 'Quán Steak',
