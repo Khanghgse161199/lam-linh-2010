@@ -502,7 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
         x: 0.50, y: 0.34, label: 'Tối 09/10',
         constellation: '✦ CHÒM SAO THIÊN NGA (CYGNUS)',
         title: 'Tối 09/10 & Bữa liên hoan cầu lông',
-        body: 'Phải có chút men tối 09/10 anh mới dám nhắn tin làm quen, xong lúc gặp lại thì ngại muốn xỉu. Hôm liên hoan cầu lông chỉ dám nhìn lén từ xa — giờ thì thật sự tự hào khi Lam Linh là bạn gái của anh.'
+        body: 'Phải có chút men tối 09/10 anh mới dám nhắn tin làm quen, xong lúc gặp lại thì ngại muốn xỉu. Hôm liên hoan cầu lông chỉ dám nhìn lén từ xa — giờ thì thật sự tự hào khi Lam Linh là bạn gái của anh kkkk.'
       },
       {
         x: 0.30, y: 0.44, label: 'Bức thư tay',
